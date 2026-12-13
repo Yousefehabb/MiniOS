@@ -6,44 +6,53 @@
 using namespace std;
 
 // Creates an empty queue with space for two process pointers.
-ReadyQueue::ReadyQueue() {
+ReadyQueue::ReadyQueue()
+{
   queueName = "Ready Queue";
-  items = new Process*[2];
+  items = new Process *[2];
   count = 0;
   capacity = 2;
 }
 
 // Creates a named empty queue with space for two process pointers.
-ReadyQueue::ReadyQueue(string name) {
+ReadyQueue::ReadyQueue(string name)
+{
   queueName = name;
-  items = new Process*[2];
+  items = new Process *[2];
   count = 0;
   capacity = 2;
 }
 
 // Copies the queue storage and keeps the same process pointers.
-ReadyQueue::ReadyQueue(const ReadyQueue& otherQueue) {
+ReadyQueue::ReadyQueue(const ReadyQueue &otherQueue)
+{
   queueName = otherQueue.queueName;
-  items = new Process*[otherQueue.capacity];
+  items = new Process *[otherQueue.capacity];
   count = otherQueue.count;
   capacity = otherQueue.capacity;
-  for (int i = 0; i < count; i++) {
+  for (int i = 0; i < count; i++)
+  {
     items[i] = otherQueue.items[i];
   }
 }
 
 // Replaces this queue's storage with a copy of another queue.
-ReadyQueue& ReadyQueue::operator=(const ReadyQueue& otherQueue) {
-  if (this == &otherQueue) {
+ReadyQueue &ReadyQueue::operator=(const ReadyQueue &otherQueue)
+{
+  if (this == &otherQueue)
+  {
     return *this;
-  } else {
+  }
+  else
+  {
     delete[] items;
 
     queueName = otherQueue.queueName;
     count = otherQueue.count;
     capacity = otherQueue.capacity;
-    items = new Process*[otherQueue.capacity];
-    for (int i = 0; i < count; ++i) {
+    items = new Process *[otherQueue.capacity];
+    for (int i = 0; i < count; ++i)
+    {
       items[i] = otherQueue.items[i];
     }
     return *this;
@@ -54,28 +63,34 @@ ReadyQueue& ReadyQueue::operator=(const ReadyQueue& otherQueue) {
 ReadyQueue::~ReadyQueue() { delete[] items; }
 
 // Removes all process references from the queue.
-void ReadyQueue::clearQueue() {
-  for (int i = 0; i < count; i++) {
+void ReadyQueue::clearQueue()
+{
+  for (int i = 0; i < count; i++)
+  {
     items[i] = nullptr;
   }
   count = 0;
 }
 
-// Returns the queue's name.
+// Returns the queue name.
 string ReadyQueue::getQueueName() const { return queueName; }
 
 // Changes the queue's name.
 void ReadyQueue::setQueueName(string name) { queueName = name; }
 
 // Adds a process and grows the pointer array when it is full.
-bool ReadyQueue::addProcess(Process* processToAdd) {
-  if (processToAdd == nullptr || contains(processToAdd)) {
+bool ReadyQueue::addProcess(Process *processToAdd)
+{
+  if (processToAdd == nullptr || contains(processToAdd))
+  {
     return false;
   }
-  if (count == capacity) {
+  if (count == capacity)
+  {
     int newCapacity = capacity * 2;
-    Process** newItems = new Process*[newCapacity];
-    for (int i = 0; i < count; ++i) {
+    Process **newItems = new Process *[newCapacity];
+    for (int i = 0; i < count; ++i)
+    {
       newItems[i] = items[i];
     }
     delete[] items;
@@ -88,13 +103,18 @@ bool ReadyQueue::addProcess(Process* processToAdd) {
 }
 
 // Removes a process pointer and closes the gap in the array.
-bool ReadyQueue::removeProcess(Process* processToRemove) {
-  if (processToRemove == nullptr) {
+bool ReadyQueue::removeProcess(Process *processToRemove)
+{
+  if (processToRemove == nullptr)
+  {
     return false;
   }
-  for (int i = 0; i < count; i++) {
-    if (items[i] == processToRemove) {
-      for (int j = i; j < (count - 1); j++) {
+  for (int i = 0; i < count; i++)
+  {
+    if (items[i] == processToRemove)
+    {
+      for (int j = i; j < (count - 1); j++)
+      {
         items[j] = items[j + 1];
       }
       items[count - 1] = nullptr;
@@ -106,24 +126,30 @@ bool ReadyQueue::removeProcess(Process* processToRemove) {
 }
 
 // Adds a process using the queue addition operator.
-ReadyQueue& ReadyQueue::operator+=(Process* processToAdd) {
+ReadyQueue &ReadyQueue::operator+=(Process *processToAdd)
+{
   addProcess(processToAdd);
   return *this;
 }
 
 // Removes a process using the queue subtraction operator.
-ReadyQueue& ReadyQueue::operator-=(Process* processToRemove) {
+ReadyQueue &ReadyQueue::operator-=(Process *processToRemove)
+{
   removeProcess(processToRemove);
   return *this;
 }
 
 // Checks whether the queue contains this exact process pointer.
-bool ReadyQueue::contains(const Process* processContainedCheck) const {
-  if (processContainedCheck == nullptr) {
+bool ReadyQueue::contains(const Process *processContainedCheck) const
+{
+  if (processContainedCheck == nullptr)
+  {
     return false;
   }
-  for (int i = 0; i < count; i++) {
-    if (items[i] == processContainedCheck) {
+  for (int i = 0; i < count; i++)
+  {
+    if (items[i] == processContainedCheck)
+    {
       return true;
     }
   }
@@ -131,10 +157,14 @@ bool ReadyQueue::contains(const Process* processContainedCheck) const {
 }
 
 // Reports whether the queue has no processes.
-bool ReadyQueue::isEmpty() const {
-  if (count == 0) {
+bool ReadyQueue::isEmpty() const
+{
+  if (count == 0)
+  {
     return true;
-  } else {
+  }
+  else
+  {
     return false;
   }
 }
@@ -143,20 +173,27 @@ bool ReadyQueue::isEmpty() const {
 int ReadyQueue::getCount() const { return count; }
 
 // Returns a process pointer, or null when the index is outside the queue.
-Process* ReadyQueue::at(int index) const {
-  if (index < 0 || index >= count) {
+Process *ReadyQueue::at(int index) const
+{
+  if (index < 0 || index >= count)
+  {
     return nullptr;
-  } else {
+  }
+  else
+  {
     return items[index];
   }
 }
 
 // Prints the queue name and the processes it currently contains.
-ostream& operator<<(ostream& out, const ReadyQueue& queue) {
+ostream &operator<<(ostream &out, const ReadyQueue &queue)
+{
   out << "\nQueue info:" << endl;
   out << "Name: " << queue.queueName;
-  for (int i = 0; i < queue.count; i++) {
-    if (queue.items[i] != nullptr) {
+  for (int i = 0; i < queue.count; i++)
+  {
+    if (queue.items[i] != nullptr)
+    {
       out << "Process " << i << " : " << endl;
       queue.items[i]->displayProcess();
     }

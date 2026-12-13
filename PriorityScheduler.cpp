@@ -9,7 +9,7 @@
 
 using namespace std;
 
-// Creates a non-preemptive priority scheduler.
+// Creates a scheduler that runs the highest-priority process without interrupting it.
 PriorityScheduler::PriorityScheduler()
     : Scheduler(), preemptive(false), dispatchCount(0) {};
 
@@ -21,7 +21,8 @@ PriorityScheduler::PriorityScheduler(int id, string name, string description,
       dispatchCount(0) {}
 
 // Changes whether this scheduler can preempt a running process.
-void PriorityScheduler::setPreemptive(bool preemptive) {
+void PriorityScheduler::setPreemptive(bool preemptive)
+{
   this->preemptive = preemptive;
 }
 
@@ -35,58 +36,74 @@ int PriorityScheduler::getDispatchCount() const { return dispatchCount; }
 bool PriorityScheduler::isPreemptive() const { return preemptive; }
 
 // Prints the priority scheduler's details.
-void PriorityScheduler::displayInfo() const {
+void PriorityScheduler::displayInfo() const
+{
   cout << "\nScheduler Info: " << endl;
   cout << "Name: " << name << endl;
   cout << "ID: " << schedulerId << endl;
   cout << "Dispatch Count: " << dispatchCount << endl;
   cout << "Is Preemptive: ";
-  if (preemptive == true) {
+  if (preemptive == true)
+  {
     cout << "Yes" << endl;
-  } else {
+  }
+  else
+  {
     cout << "No" << endl;
   }
   cout << "Description: " << description << endl;
 }
 
 // Selects the best ready process by priority, arrival time, then ID.
-Process* PriorityScheduler::selectNext(const ReadyQueue& queue,
-                                       int currentTick) {
+Process *PriorityScheduler::selectNext(const ReadyQueue &queue,
+                                       int currentTick)
+{
   (void)currentTick;
 
-  if (queue.isEmpty()) {
+  if (queue.isEmpty())
+  {
     return nullptr;
   }
 
-  Process* topPriority = nullptr;
-  for (int i = 0; i < queue.getCount(); i++) {
-    Process* otherPriority = queue.at(i);
+  Process *topPriority = nullptr;
+  for (int i = 0; i < queue.getCount(); i++)
+  {
+    Process *otherPriority = queue.at(i);
 
-    if (otherPriority == nullptr) {
+    if (otherPriority == nullptr)
+    {
       continue;
     }
 
-    if (topPriority == nullptr) {
+    if (topPriority == nullptr)
+    {
       topPriority = otherPriority;
       continue;
     }
 
-    if (otherPriority->getPriority() < topPriority->getPriority()) {
+    if (otherPriority->getPriority() < topPriority->getPriority())
+    {
       topPriority = otherPriority;
     }
 
-    else if (otherPriority->getPriority() == topPriority->getPriority()) {
-      if (otherPriority->getArrivalTime() < topPriority->getArrivalTime()) {
+    else if (otherPriority->getPriority() == topPriority->getPriority())
+    {
+      if (otherPriority->getArrivalTime() < topPriority->getArrivalTime())
+      {
         topPriority = otherPriority;
-      } else if (otherPriority->getArrivalTime() ==
-                 topPriority->getArrivalTime()) {
-        if (otherPriority->getProcessId() < topPriority->getProcessId()) {
+      }
+      else if (otherPriority->getArrivalTime() ==
+               topPriority->getArrivalTime())
+      {
+        if (otherPriority->getProcessId() < topPriority->getProcessId())
+        {
           topPriority = otherPriority;
         }
       }
     }
   }
-  if (topPriority != nullptr) {
+  if (topPriority != nullptr)
+  {
     dispatchCount++;
   }
   return topPriority;

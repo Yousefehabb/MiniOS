@@ -24,7 +24,7 @@ Process::Process()
   lastPriorityChangeTick = arrivalTime;
 }
 
-// Creates a process using the values supplied by the user.
+// Creates a process using the values input by the user.
 Process::Process(int id, string name, int arrivalTime, int burstTime,
                  int priority, int memory, ProcessClass processClass)
     : processId(id),
